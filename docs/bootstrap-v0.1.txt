@@ -1,0 +1,47 @@
+BOOTSTRAP / ASCII / all offsets and indices are zero based
+Preserve byte positions. LF=10. Decimal numbers. SHA256 hex lowercase.
+H is 3072 bytes. Its last 65 bytes are SHA256(first 3007 bytes) in
+64 hex chars then LF. The first 5 lines give magic, payload byte
+length, s, payload SHA256, and map SHA256 (or '-' for no map).
+Use intact H copies only. Require >=1 and all valid copies identical.
+Header text through this manual ends in LF. Pad with spaces up to
+byte offset 3006 and write LF at 3006 before hashing. SHA256 means
+the standard 256-bit SHA-2 hash. All file positions count bytes.
+
+WIRE: H | D[0:128*B] | H | D[128*B:] | M | H
+B=2*s*s blocks, 2<=s<=18, len(D)=255*B. If map='-', M is empty;
+else M has ceil(len(D)/8) bytes. Check exact file size and map hash.
+To find H without metadata try both map lengths and all possible s.
+Treat a set bit i (MSB first) in M as missing D[i]. Add any known
+holes. D[j*B+b] is sample j of block b. Decode each b separately.
+Require 0<=size<=111*B, 0<=b<B. Unused final map bits must be zero.
+Original files have no map. An erasure means that sample is ignored
+regardless of its current value. Do not shift later samples.
+
+FIELD: GF(256), bytes as binary polynomials, bit i means x^i.
+Add/subtract by XOR. Multiply by 2: shift left one, XOR 0x11D if
+bit 8 set. General product: XOR shifted/reduced multiples selected
+by bits of multiplier. Inverse of nonzero a = a^254 (field power).
+RS(255,127): y[j]=f(2^j), j=0..254. f has 127 byte coefficients
+in ascending degree order. 2*unknown errors + erasures <= 128.
+
+RECOVER: omit holes, let m be samples left. Fail if m<127.
+Set t=floor((m-127)/2). For remaining pairs (x=2^j,y=y[j]) solve
+Q(x)=y*W(x) over this field. W is monic of degree t, deg Q<127+t.
+These are linear equations in Q coefficients and lower t of W:
+sum(q[i]*x^i) + y*sum(w[i]*x^i, i<t) = y*x^t.
+Use Gaussian elimination, set free variables to 0. Fail if inconsistent.
+Divide Q by W (polynomial long division), require zero remainder.
+Pad quotient f to 127 coefficients. Re-evaluate at all known x and
+reject if >t mismatches. With no errors, interpolation also works.
+
+BLOCK: first 111 coefficients are data P, last 16 are first 16 raw
+bytes of SHA256(uint32_big_endian(b) || P). Verify every tag.
+Join P in block order. Require zero padding after payload length,
+cut to length, verify payload SHA256. Text is UTF-8. If ANY check
+fails release NOTHING. Hashes detect damage, not hostile rewriting.
+
+PRINT: read 60*s by 68*s bits, black=1. Tile j in 15 columns and
+17 rows, row-major. Each tile holds s columns by 2*s rows of bytes
+in block order. Each byte is 4 by 2 bits, MSB first, row-major.
+Mark unreadable bytes as holes. For a clean print M is empty.

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>数字石碑实验室 · edel-02-fossil</title>
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="ico-book" viewBox="0 0 24 24"><path d="M12 6C8 3 5 4 2 4v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4 0-7-1-10 2Zm0 0v14"/></symbol>
+<symbol id="ico-import" viewBox="0 0 24 24"><path d="M3 13V5h7l2 2h9v5M2 20l3-9h18l-3 9z"/></symbol>
+<symbol id="ico-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="ico-print" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 18H3V8h18v10h-3M6 14h12v7H6zM17 11h1"/></symbol>
+<symbol id="ico-file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zm8 0v6h6M9 12h6M9 16h6"/></symbol>
+<symbol id="ico-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h3v3h-3zm7 0v3m-7 4h2m5-1v1h-2"/></symbol>
+<symbol id="ico-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5m-3-14-4 18"/></symbol>
+<symbol id="ico-expand" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></symbol>
+<symbol id="ico-brush" viewBox="0 0 24 24"><path d="M9 14 18 3c2-2 5 1 3 3L10 16M9 14c-5-2-4 5-7 6 6 2 11-1 8-5z"/></symbol>
+<symbol id="ico-pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></symbol>
+<symbol id="ico-undo" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></symbol>
+<symbol id="ico-corner" viewBox="0 0 24 24"><path d="M3 14v2m0 3v2h2m4 0h2m4 0h2m3 0h1v-2m0-4v-2m0-4V7m0-4h-2m-4 0h-1"/><path d="M3 3h7v7H3z" fill="currentColor"/></symbol>
+<symbol id="ico-noise" viewBox="0 0 24 24"><path d="M4 4h1m6 0h1m7 1h1M8 9h1m6 2h1M3 14h1m6 1h1m8 1h1M6 20h1m8 0h1" stroke-width="3" stroke-linecap="butt"/></symbol>
+<symbol id="ico-alert" viewBox="0 0 24 24"><path d="M10.4 4a1.85 1.85 0 0 1 3.2 0l8.1 14a1.8 1.8 0 0 1-1.6 2.7H3.9A1.8 1.8 0 0 1 2.3 18zM12 9v5m0 3v.1"/></symbol>
+<symbol id="ico-restore" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8M12 7v5l4 2"/></symbol>
+<symbol id="ico-shield" viewBox="0 0 24 24"><path d="M12 2 3.5 5v6c0 5 4 9 8.5 11 4.5-2 8.5-6 8.5-11V5zM8 12l3 3 5-6"/></symbol>
+<symbol id="ico-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="ico-cross" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="ico-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol id="ico-external" viewBox="0 0 24 24"><path d="M13 4h7v7M20 4 9 15M9 5H4v15h15v-5"/></symbol>
+</svg>
+<header class="top"><div class="shell bar">
+  <div class="brand"><img src="/mark.svg" width="29" height="29" alt="">Edel Lab</div>
+  <span class="slash">/</span><span class="repo">edel-02-fossil</span>
+  <div class="spacer"></div><span class="online"><i></i>本地离线</span>
+  <button class="link guide" id="help"><svg><use href="#ico-book"/></svg>使用说明</button>
+</div></header>
+<main class="shell">
+  <div class="intro">
+    <div><div class="title"><h1>数字石碑实验室</h1><span class="tag version">v0.1</span></div>
+    <p>把文字封存进黑白矩阵，模拟百年损毁，验证原文能否完整归来。</p></div>
+    <div class="files">
+      <input type="file" id="pick" hidden>
+      <button id="open"><svg><use href="#ico-import"/></svg>导入文件</button>
+      <button id="save" data-live><svg><use href="#ico-down"/></svg>导出 .fossil</button>
+      <button id="svg" data-live title="校验还原后导出完好的打印版"><svg><use href="#ico-print"/></svg>打印 SVG</button>
+    </div>
+  </div>
+  <div id="notice" role="alert" hidden></div>
+  <div id="workbench">
+    <section class="card editor">
+      <div class="heading"><h2><svg><use href="#ico-file"/></svg>原始内容</h2><span id="byteCount" class="meta"></span></div>
+      <div class="presets" role="group" aria-label="预置示例">
+        <button data-example="0">百年信笺</button><button data-example="1">地球档案</button><button data-example="2">多语铭文</button>
+      </div>
+      <textarea id="source" aria-label="输入需要封存的原文" spellcheck="false" placeholder="在这里输入文字，石碑会实时更新…"></textarea>
+      <div class="subhead">
+        <h3><svg><use href="#ico-code"/></svg>ASCII 自举说明</h3>
+        <button class="link blue" id="manual" data-live>查看全文<svg><use href="#ico-external"/></svg></button>
+      </div>
+      <pre class="preview" id="preview"></pre>
+      <div class="footnote"><span id="copies"></span><span class="mono" id="wireSize"></span></div>
+    </section>
+    <section class="card stone" id="stone">
+      <div class="heading">
+        <h2><svg><use href="#ico-grid"/></svg>石碑矩阵</h2>
+        <div class="side"><span id="dims" class="meta"></span>
+        <button class="bare" id="expand" aria-label="放大矩阵" title="放大矩阵"><svg><use href="#ico-expand"/></svg></button></div>
+      </div>
+      <div class="stage" id="stage">
+        <div class="frame"><span class="ticks"></span>
+          <canvas id="canvas" aria-label="可直接拖动画笔涂黑的石碑数据区"></canvas>
+          <i id="cursor" hidden></i>
+        </div>
+        <div class="busy" id="busy" hidden>正在编译…</div>
+      </div>
+      <div class="brushbar">
+        <span><svg><use href="#ico-brush"/></svg>拖动涂黑</span>
+        <div class="sizes" role="group" aria-label="画笔大小">
+          <button aria-label="小画笔" title="小画笔" data-radius="0.024"><i></i></button>
+          <button aria-label="中画笔" title="中画笔" data-radius="0.06" aria-pressed="true"><i></i></button>
+          <button aria-label="大画笔" title="大画笔" data-radius="0.115"><i></i></button>
+        </div>
+        <button class="link" id="reset" data-live><svg><use href="#ico-undo"/></svg>重置</button>
+      </div>
+    </section>
+    <div class="tools">
+      <section class="monitor" aria-label="损毁监测">
+        <div class="heading"><h2><svg><use href="#ico-pulse"/></svg>损毁监测</h2><span id="state">待编译</span></div>
+        <div class="reading"><strong id="rate">—</strong><span>%</span><span id="amount"></span></div>
+        <div class="meterlabel"><span>纠错安全余量</span><span id="margin"></span></div>
+        <div class="meter" role="meter" aria-label="最坏码字的剩余纠错预算" aria-valuemin="0" aria-valuemax="128"><i id="fill"></i></div>
+        <div class="telemetry" id="telemetry"></div>
+      </section>
+      <section class="card actions">
+        <h2>快捷破坏</h2>
+        <button class="action" data-live id="corner"><svg><use href="#ico-corner"/></svg>擦除 20% 连续角落<svg><use href="#ico-right"/></svg></button>
+        <button class="action" data-live id="rot" title="每个码字随机选取最多 16 字节，各翻转一位"><svg><use href="#ico-noise"/></svg>模拟 50 年比特腐烂<svg><use href="#ico-right"/></svg></button>
+        <button class="action" data-live id="excess"><svg><use href="#ico-alert"/></svg>超限拒收演示<span>60%</span><svg><use href="#ico-right"/></svg></button>
+        <button class="primary" data-live id="restore"><svg><use href="#ico-restore"/></svg>执行跨世纪还原</button>
+      </section>
+    </div>
+  </div>
+  <section class="card comparison" id="compare">
+    <div class="heading"><h2><svg><use href="#ico-shield"/></svg>还原核验</h2>
+      <span id="verdict" role="status" aria-live="polite">等待还原</span>
+      <button class="link blue" hidden id="download"><svg><use href="#ico-down"/></svg>下载还原文件</button>
+    </div>
+    <div class="diff">
+      <section><h3>损毁前</h3><pre id="before"></pre></section>
+      <section><h3>损毁后<span>编码字节 · HEX</span></h3><pre id="after"></pre></section>
+      <section><h3>还原结果</h3><pre id="result">执行还原后，在此查看完整内容。</pre></section>
+    </div>
+    <div id="failed" hidden></div>
+    <div class="hash"><span>原文 SHA-256</span><code id="hash1"></code>
+      <span>还原 SHA-256</span><code id="hash2">—</code></div>
+  </section>
+  <footer><span>edel-02-fossil</span><span>Reed–Solomon (255, 127) &nbsp;·&nbsp; GF(256) &nbsp;·&nbsp; SHA-256</span></footer>
+</main>
+<dialog id="dialog"><div class="heading"><h2 id="dialogTitle"></h2><button class="bare" id="close" aria-label="关闭"><svg><use href="#ico-cross"/></svg></button></div>
+<pre id="full" hidden></pre>
+<article id="docs" hidden>
+  <h3>十秒实验</h3><p>选一封信，点「擦除 20% 连续角落」，再点「执行跨世纪还原」。核对两行 SHA-256。点「超限拒收演示」会把左上角擦到 60%，并立即尝试还原。</p>
+  <h3>怎样读监测面板</h3><p>损毁率按数据区字节统计，涂黑一个字节视为一次已知擦除，其他发生变化的字节视为未知错误。面板显示所有码字中最小的安全余量。每个码字都须满足「擦除数 + 2 × 未知错误数 ≤ 128」。余量为零仍在界内。</p>
+  <p>「50 年」是实验情境，每次在每个码字中随机选至多 16 个未擦除字节，各翻转一位。它不能预测真实介质的老化速度。</p>
+  <h3>存档与打印</h3><p>可导入文本、任意二进制文件（最多 71,928 字节）或 .fossil。导入石碑后，未知错误要等还原校验成功才能统计。重置会回到导入时或上次编译时的状态。</p>
+  <p>「导出 .fossil」保存当前状态，包含已有损毁。保存干净原件请先重置。「打印 SVG」仅在通过校验后输出修复版，按原尺寸打印并保留纸上说明。纸张再读需要人工或外部光学工具定位网格。</p>
+  <h3>离线与校验</h3><p>数据只在本机浏览器与本机 Python 进程之间传递。没有自动保存。头部三副本、分块校验、长度和全局散列共同检查损毁。没有签名或加密，不能鉴别伪造来源。</p>
+</article></dialog>
+</body>
+</html>
